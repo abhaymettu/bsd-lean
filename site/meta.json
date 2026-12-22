@@ -22,6 +22,7 @@
   ],
   "site": {
     "eyebrow": "Lean 4 · Mathlib · 70 theorems · Apache",
+    "card": "Count the points modulo 7 on y² = x³ − 432 and Lean gives you a_7 = -1.",
     "blurb": "Mathlib defines the L-function of an elliptic curve, and I couldn't find a theorem that links it to point counts. This proves the link at good primes, so a_7 = -1 for y² = x³ − 432. Claude wrote the proofs and my gate decided which counted, after its first version accepted a false one.",
     "field": "ml",
     "group": "ml",
