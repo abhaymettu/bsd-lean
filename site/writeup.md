@@ -1,10 +1,10 @@
-# The L-function of an elliptic curve, computed inside Lean 4
+# Elliptic-curve L-function coefficients at good primes, proved in Lean 4
 
 Take the curve `y² = x³ - 432` and count its points modulo a prime `p`. Call the count `N_p`, with the point at infinity included. The numbers `a_p = p + 1 - N_p` are the coefficients of the curve's L-function, and the Birch and Swinnerton-Dyer conjecture is about how that function behaves at one point.
 
-Lean's mathematics library, Mathlib, has had a definition of this L-function since April 2026. It is built from completions, minimal models and reduction types. I looked for a theorem that connects it to `p + 1 - N_p` and couldn't find one, so nobody could compute a coefficient from it.
+Lean's mathematics library, Mathlib, has had a definition of this L-function since April 2026. It is built from completions, minimal models and reduction types. I looked for a theorem that connects it to `p + 1 - N_p` and couldn't find one.
 
-This repository proves the connection and then uses it on real curves. It has 137 declarations, 70 of them theorems, and the only axioms are Lean's three standard ones. It does not prove any case of the conjecture, and none of the mathematics is new. The proofs were written by Claude models. I built the loop that decides which ones count.
+This repository proves the connection at every prime that does not divide the discriminant, and then uses it on real curves. It has 137 declarations, 70 of them theorems, and the only axioms are Lean's three standard ones. It does not prove any case of the conjecture, and none of the mathematics is new. The proofs were written by Claude models. I built the loop that decides which ones count.
 
 ## The theorem
 
@@ -23,7 +23,7 @@ The left side is Mathlib's definition and the right side is a finite count. To g
 ## What you can do with it
 
 - **Infinitely many zeros.** For `y² = x³ - 432`, `a_p = 0` at every prime `p ≡ 2 mod 3` except `2`. Those are the filled dots in the chart. Dirichlet's theorem, already in Mathlib, says there are infinitely many of them.
-- **Two values by counting.** `a_7 = -1` and `a_13 = 5`.
+- **Two values by counting.** The curve has nine points modulo 7 and nine modulo 13, infinity included, so `a_7 = 7 + 1 - 9 = -1` and `a_13 = 13 + 1 - 9 = 5`.
 - **The whole group of rational points of one curve.** `y² = x³ - 432` has exactly two rational points besides infinity, `(12, 36)` and `(12, -36)`. The group is `ℤ/3` and the rank is `0`.
 
 That last proof goes through Fermat's Last Theorem for exponent 3. A rational point on this curve turns into a solution of `u³ + v³ = 1`, and Mathlib already knew there are only two.

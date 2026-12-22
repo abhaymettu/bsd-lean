@@ -58,7 +58,7 @@ The prompt holds the statements only: comments, docstrings and proofs are stripp
 answer the file's prose names. It asks for at least 8 candidates over at least 4 areas of Mathlib, each as a
 fully qualified name, its area, how it would be used and what has to be shown to connect it. Then the
 mechanical half: every name gets a `#check` in one scratch file compiled once with `lake env lean` (through
-`heavy-slot` when it is on PATH). The table in `harness/scans/<stem>.md` lists each candidate as `EXISTS`, with
+the launcher in `LEAN_WRAPPER`, if you set one). The table in `harness/scans/<stem>.md` lists each candidate as `EXISTS`, with
 the type Lean printed, or `NOT FOUND`, with Lean's error; the prompt sent is kept at the bottom. The ledger
 row has `event: scan`, `n_candidates`, `n_exists`, `n_not_found` and `out`.
 

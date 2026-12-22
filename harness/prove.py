@@ -28,7 +28,7 @@ Usage (from the repository root):
   harness/prove.py scan     BSD/Foo.lean [--prover "CMD"] [--out FILE]
   harness/prove.py selftest
 """
-import argparse, hashlib, json, os, re, shutil, subprocess, sys, tempfile, time
+import argparse, hashlib, json, os, re, shlex, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 
 ROOT = next((d for d in Path(__file__).resolve().parents if (d / "lakefile.toml").exists() or (d / "lakefile.lean").exists()),
@@ -256,8 +256,8 @@ def parse(output):
 
 def lean(path, timeout, slot=True):
     cmd = ["lake", "env", "lean", str(path)]
-    if slot and shutil.which("heavy-slot"):
-        cmd = ["heavy-slot", "run", "--"] + cmd
+    if slot and os.environ.get("LEAN_WRAPPER"):  # optional job launcher, e.g. "nice -n 10"
+        cmd = shlex.split(os.environ["LEAN_WRAPPER"]) + cmd
     t0 = time.time()
     try:
         p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=timeout)

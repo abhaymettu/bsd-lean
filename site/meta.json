@@ -1,12 +1,12 @@
 {
   "kind": "project",
   "title": "bsd-lean",
-  "gist": "Lean's math library has a definition of the L-function of an elliptic curve, and I couldn't find a theorem that computes one of its coefficients. This proves that they are the point counts from the textbooks, and uses it on real curves.",
-  "summary": "Machine-checked Lean 4 theorems that compute coefficients of Mathlib's elliptic-curve L-function from point counts.",
+  "gist": "Lean's math library has a definition of the L-function of an elliptic curve, and I couldn't find a theorem that computes one of its coefficients. This proves that at good primes they come from the point counts in the textbooks, and uses it on real curves.",
+  "summary": "Machine-checked Lean 4 theorems linking Mathlib's elliptic-curve L-function to point counts at good primes.",
   "repo": "https://github.com/abhaymettu/bsd-lean",
   "hero_image": {
     "light": "docs/site-ap.svg",
-    "alt": "The coefficients a_p of y² = x³ − 432 for primes up to 400. Every prime that leaves remainder 2 on division by 3 sits exactly at zero, which Lean proves. The others scatter inside the Hasse bound."
+    "alt": "The coefficients a_p of y² = x³ − 432 for primes up to 400. Every prime above 2 that leaves remainder 2 on division by 3 sits exactly at zero, which Lean proves. The others scatter inside the Hasse bound."
   },
   "headline_numbers": [
     {
@@ -22,7 +22,7 @@
   ],
   "site": {
     "eyebrow": "Lean 4 · Mathlib · 70 theorems · Apache",
-    "blurb": "Mathlib defines the L-function of an elliptic curve, and I couldn't find a theorem that computes a coefficient of it. Here are 70 theorems that do, on Lean's three standard axioms. Claude wrote the proofs and my gate decided which counted, after its first version accepted a false one.",
+    "blurb": "Mathlib defines the L-function of an elliptic curve, and I couldn't find a theorem that links it to point counts. This proves the link at good primes, so a_7 = -1 for y² = x³ − 432. Claude wrote the proofs and my gate decided which counted, after its first version accepted a false one.",
     "field": "ml",
     "group": "ml",
     "home": "reports"
