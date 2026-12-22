@@ -4,7 +4,7 @@ Take the curve `y² = x³ - 432` and count its points modulo a prime `p`. Call t
 
 Lean's mathematics library, Mathlib, has had a definition of this L-function since April 2026. It is built from completions, minimal models and reduction types. I looked for a theorem that connects it to `p + 1 - N_p` and couldn't find one.
 
-This repository proves the connection at every prime that does not divide the discriminant, and then uses it on real curves. It has 137 declarations, 70 of them theorems, and the only axioms are Lean's three standard ones. It does not prove any case of the conjecture, and none of the mathematics is new. The proofs were written by Claude models. I built the loop that decides which ones count.
+This repository proves the connection at every prime that does not divide the discriminant, and then uses it on real curves. It has 137 declarations, 70 of them theorems, and the only axioms are Lean's three standard ones.  The proofs were written by Claude models. I built the loop that decides which ones count.
 
 ## The theorem
 
@@ -59,4 +59,4 @@ I checked on 2026-11-21 against Mathlib `v4.36.0` and public Lean code on GitHub
 
 I found no earlier proof of the main theorem, the group of `y² = x³ - 432` or the vanishing coefficients. A search like that can miss things, and it already did once. If you know of one, please open an issue.
 
-Nothing here says anything about `s = 1`, the point the conjecture is about. Mathlib doesn't yet have the analytic continuation you'd need to ask. The coefficients at the bad primes `2` and `3` of this curve are still to do, and so is the main theorem over number fields.
+None of the mathematics is new, and nothing here proves any case of the conjecture or says anything about `s = 1`, the point it is about. Mathlib doesn't yet have the analytic continuation you'd need to ask. The coefficients at the bad primes `2` and `3` of this curve are still to do, and so is the main theorem over number fields.

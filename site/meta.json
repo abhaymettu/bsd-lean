@@ -1,7 +1,7 @@
 {
   "kind": "project",
   "title": "bsd-lean",
-  "gist": "Lean's math library has a definition of the L-function of an elliptic curve, and I couldn't find a theorem that computes one of its coefficients. This proves that at good primes they come from the point counts in the textbooks, and uses it on real curves.",
+  "gist": "At good primes, the coefficients of an elliptic curve's L-function come from counting points. This proves it in Lean 4 for the L-function that Lean's math library defines, and uses it on real curves.",
   "summary": "Machine-checked Lean 4 theorems linking Mathlib's elliptic-curve L-function to point counts at good primes.",
   "repo": "https://github.com/abhaymettu/bsd-lean",
   "hero_image": {
@@ -23,7 +23,7 @@
   "site": {
     "eyebrow": "Lean 4 · Mathlib · 70 theorems · Apache",
     "card": "Count the points modulo 7 on y² = x³ − 432 and Lean gives you a_7 = -1.",
-    "blurb": "Mathlib defines the L-function of an elliptic curve, and I couldn't find a theorem that links it to point counts. This proves the link at good primes, so a_7 = -1 for y² = x³ − 432. Claude wrote the proofs and my gate decided which counted, after its first version accepted a false one.",
+    "blurb": "Count the points on an elliptic curve modulo a good prime and you get a coefficient of its L-function. This proves that in Lean 4 for Mathlib's own definition, so a_7 = -1 for y² = x³ − 432. Claude wrote the proofs, and I built the gate that decides which ones count.",
     "field": "ml",
     "group": "ml",
     "home": "reports"
