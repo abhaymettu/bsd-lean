@@ -1,0 +1,30 @@
+{
+  "kind": "project",
+  "title": "bsd-lean",
+  "gist": "Lean's math library has a definition of the L-function of an elliptic curve, and I couldn't find a theorem that computes one of its coefficients. This proves that they are the point counts from the textbooks, and uses it on real curves.",
+  "summary": "Machine-checked Lean 4 theorems that compute coefficients of Mathlib's elliptic-curve L-function from point counts.",
+  "repo": "https://github.com/abhaymettu/bsd-lean",
+  "hero_image": {
+    "light": "docs/site-ap.svg",
+    "alt": "The coefficients a_p of y² = x³ − 432 for primes up to 400. Every prime that leaves remainder 2 on division by 3 sits exactly at zero, which Lean proves. The others scatter inside the Hasse bound."
+  },
+  "headline_numbers": [
+    {
+      "label": "theorems, with only Lean's three standard axioms",
+      "value": "70",
+      "command": "lake build && lake env lean Verify.lean"
+    },
+    {
+      "label": "declarations audited for axioms",
+      "value": "137",
+      "command": "lake env lean Verify.lean"
+    }
+  ],
+  "site": {
+    "eyebrow": "Lean 4 · Mathlib · 70 theorems · Apache",
+    "blurb": "Mathlib defines the L-function of an elliptic curve, and I couldn't find a theorem that computes a coefficient of it. Here are 70 theorems that do, on Lean's three standard axioms. Claude wrote the proofs and my gate decided which counted, after its first version accepted a false one.",
+    "field": "ml",
+    "group": "ml",
+    "home": "reports"
+  }
+}
